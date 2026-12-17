@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="860" viewBox="0 0 1280 860">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#1E5463"/>
+    </marker>
+  </defs>
+  <rect width="100%" height="100%" fill="#E6EEE8"/>
+  <text x="28" y="36" font-family="Source Serif 4, Georgia, serif" font-size="22" font-weight="650" fill="#1A2E26">5. Build order</text>
+  <text x="28" y="56" font-family="Atkinson Hyperlegible, sans-serif" font-size="13" fill="#1A2E26">The gazetteer is already written. Do not start with trips, uploads, or a second language.</text>
+  <rect x="80" y="90" width="720" height="64" rx="2" fill="#F7F8F6" stroke="#1A2E26" stroke-width="1.4"/>
+<text x="94" y="112" font-family="Source Serif 4, Georgia, serif" font-size="15" font-weight="650" fill="#1A2E26">0. Gazetteer</text>
+<text x="94" y="132" font-family="Atkinson Hyperlegible, sans-serif" font-size="12.5" fill="#1A2E26">gazetteer-25-districts.md. Seed facts. Not yet a matrix.</text>
+<line x1="440" y1="154" x2="440" y2="174" stroke="#1E5463" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="80" y="174" width="720" height="64" rx="2" fill="#E5F0EA" stroke="#2F6A4C" stroke-width="1.4"/>
+<text x="94" y="196" font-family="Source Serif 4, Georgia, serif" font-size="15" font-weight="650" fill="#1A2E26">1. Public reading</text>
+<text x="94" y="216" font-family="Atkinson Hyperlegible, sans-serif" font-size="12.5" fill="#1A2E26">Home, districts, place pages, road matrix. No account.</text>
+<line x1="440" y1="238" x2="440" y2="258" stroke="#1E5463" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="80" y="258" width="720" height="64" rx="2" fill="#E5F0EA" stroke="#2F6A4C" stroke-width="1.4"/>
+<text x="94" y="280" font-family="Source Serif 4, Georgia, serif" font-size="15" font-weight="650" fill="#1A2E26">2. Vehicle filter</text>
+<text x="94" y="300" font-family="Atkinson Hyperlegible, sans-serif" font-size="12.5" fill="#1A2E26">I have this vehicle, on the list and on the map.</text>
+<line x1="440" y1="322" x2="440" y2="342" stroke="#1E5463" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="80" y="342" width="720" height="64" rx="2" fill="#E5EEF0" stroke="#1E5463" stroke-width="1.4"/>
+<text x="94" y="364" font-family="Source Serif 4, Georgia, serif" font-size="15" font-weight="650" fill="#1A2E26">3. Accounts</text>
+<text x="94" y="384" font-family="Atkinson Hyperlegible, sans-serif" font-size="12.5" fill="#1A2E26">Sign up, email link, sign in, save a place.</text>
+<line x1="440" y1="406" x2="440" y2="426" stroke="#1E5463" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="80" y="426" width="720" height="64" rx="2" fill="#E5EEF0" stroke="#1E5463" stroke-width="1.4"/>
+<text x="94" y="448" font-family="Source Serif 4, Georgia, serif" font-size="15" font-weight="650" fill="#1A2E26">4. Editing</text>
+<text x="94" y="468" font-family="Atkinson Hyperlegible, sans-serif" font-size="12.5" fill="#1A2E26">Admin publishes. Super admin appoints admins. Audit starts.</text>
+<line x1="440" y1="490" x2="440" y2="510" stroke="#1E5463" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="80" y="510" width="720" height="64" rx="2" fill="#F6F0DE" stroke="#8A6230" stroke-width="1.4"/>
+<text x="94" y="532" font-family="Source Serif 4, Georgia, serif" font-size="15" font-weight="650" fill="#1A2E26">5. Queue</text>
+<text x="94" y="552" font-family="Atkinson Hyperlegible, sans-serif" font-size="12.5" fill="#1A2E26">Corrections and road reports from verified accounts.</text>
+<line x1="440" y1="574" x2="440" y2="594" stroke="#1E5463" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="80" y="594" width="720" height="64" rx="2" fill="#F6F0DE" stroke="#8A6230" stroke-width="1.4"/>
+<text x="94" y="616" font-family="Source Serif 4, Georgia, serif" font-size="15" font-weight="650" fill="#1A2E26">6. Trips</text>
+<text x="94" y="636" font-family="Atkinson Hyperlegible, sans-serif" font-size="12.5" fill="#1A2E26">Ordered places. Warn if the vehicle cannot do the next one.</text>
+<line x1="440" y1="658" x2="440" y2="678" stroke="#1E5463" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="80" y="678" width="720" height="64" rx="2" fill="#F6E8E4" stroke="#9C3B28" stroke-width="1.4"/>
+<text x="94" y="700" font-family="Source Serif 4, Georgia, serif" font-size="15" font-weight="650" fill="#1A2E26">7. Sinhala and Tamil</text>
+<text x="94" y="720" font-family="Atkinson Hyperlegible, sans-serif" font-size="12.5" fill="#1A2E26">Only after an editor who reads that language has checked it.</text>
+<rect x="860" y="90" width="380" height="200" rx="2" fill="#E5EEF0" stroke="#1E5463" stroke-width="1.4"/>
+<text x="874" y="112" font-family="Source Serif 4, Georgia, serif" font-size="15" font-weight="650" fill="#1A2E26">Libraries for step 1</text>
+<text x="874" y="132" font-family="Atkinson Hyperlegible, sans-serif" font-size="12.5" fill="#1A2E26">Next.js, React, TypeScript.</text>
+<text x="874" y="148" font-family="Atkinson Hyperlegible, sans-serif" font-size="12.5" fill="#1A2E26">Tailwind, with the seven colours.</text>
+<text x="874" y="164" font-family="Atkinson Hyperlegible, sans-serif" font-size="12.5" fill="#1A2E26">shadcn/ui for the bar, tabs, badges.</text>
+<text x="874" y="180" font-family="Atkinson Hyperlegible, sans-serif" font-size="12.5" fill="#1A2E26">Zod for the publish rule, even</text>
+<text x="874" y="196" font-family="Atkinson Hyperlegible, sans-serif" font-size="12.5" fill="#1A2E26">before the editor screen exists.</text>
+<text x="874" y="212" font-family="Atkinson Hyperlegible, sans-serif" font-size="12.5" fill="#1A2E26">Postgres and Drizzle for places,</text>
+<text x="874" y="228" font-family="Atkinson Hyperlegible, sans-serif" font-size="12.5" fill="#1A2E26">approaches, and vehicle marks.</text>
+<rect x="860" y="320" width="380" height="180" rx="2" fill="#E5F0EA" stroke="#2F6A4C" stroke-width="1.4"/>
+<text x="874" y="342" font-family="Source Serif 4, Georgia, serif" font-size="15" font-weight="650" fill="#1A2E26">Libraries for the map</text>
+<text x="874" y="362" font-family="Atkinson Hyperlegible, sans-serif" font-size="12.5" fill="#1A2E26">Google Maps JavaScript API.</text>
+<text x="874" y="378" font-family="Atkinson Hyperlegible, sans-serif" font-size="12.5" fill="#1A2E26">A browser key, restricted.</text>
+<text x="874" y="394" font-family="Atkinson Hyperlegible, sans-serif" font-size="12.5" fill="#1A2E26">The preview page is site/map.html.</text>
+<text x="874" y="410" font-family="Atkinson Hyperlegible, sans-serif" font-size="12.5" fill="#1A2E26">Plain basemap until the key exists.</text>
+<text x="874" y="426" font-family="Atkinson Hyperlegible, sans-serif" font-size="12.5" fill="#1A2E26">Province and district GeoJSON</text>
+<text x="874" y="442" font-family="Atkinson Hyperlegible, sans-serif" font-size="12.5" fill="#1A2E26">already sit in site/data.</text>
+<rect x="860" y="530" width="380" height="180" rx="2" fill="#F6E8E4" stroke="#9C3B28" stroke-width="1.4"/>
+<text x="874" y="552" font-family="Source Serif 4, Georgia, serif" font-size="15" font-weight="650" fill="#1A2E26">Do not add yet</text>
+<text x="874" y="572" font-family="Atkinson Hyperlegible, sans-serif" font-size="12.5" fill="#1A2E26">Material UI or Ant Design.</text>
+<text x="874" y="588" font-family="Atkinson Hyperlegible, sans-serif" font-size="12.5" fill="#1A2E26">Clerk, or a second login screen.</text>
+<text x="874" y="604" font-family="Atkinson Hyperlegible, sans-serif" font-size="12.5" fill="#1A2E26">Algolia. Postgres search is enough.</text>
+<text x="874" y="620" font-family="Atkinson Hyperlegible, sans-serif" font-size="12.5" fill="#1A2E26">Redux. The filter is a query string.</text>
+<text x="874" y="636" font-family="Atkinson Hyperlegible, sans-serif" font-size="12.5" fill="#1A2E26">Machine-translated Sinhala or Tamil</text>
+<text x="874" y="652" font-family="Atkinson Hyperlegible, sans-serif" font-size="12.5" fill="#1A2E26">published as if an editor wrote it.</text>
+</svg>

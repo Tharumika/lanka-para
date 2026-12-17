@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="980" viewBox="0 0 1280 980">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#1E5463"/>
+    </marker>
+  </defs>
+  <rect width="100%" height="100%" fill="#E6EEE8"/>
+  <text x="28" y="36" font-family="Source Serif 4, Georgia, serif" font-size="22" font-weight="650" fill="#1A2E26">4. Using the navigational map</text>
+  <text x="28" y="56" font-family="Atkinson Hyperlegible, sans-serif" font-size="13" fill="#1A2E26">The page you can open now. Provinces and districts are shapes. Places are pins. Google Maps is the basemap once a browser key is saved.</text>
+  <rect x="40" y="100" width="280" height="110" rx="2" fill="#F7F8F6" stroke="#1A2E26" stroke-width="1.4"/>
+<text x="54" y="122" font-family="Source Serif 4, Georgia, serif" font-size="15" font-weight="650" fill="#1A2E26">Open map.html</text>
+<text x="54" y="142" font-family="Atkinson Hyperlegible, sans-serif" font-size="12.5" fill="#1A2E26">Loads 9 province shapes and</text>
+<text x="54" y="158" font-family="Atkinson Hyperlegible, sans-serif" font-size="12.5" fill="#1A2E26">25 district shapes.</text>
+<text x="54" y="174" font-family="Atkinson Hyperlegible, sans-serif" font-size="12.5" fill="#1A2E26">Pins the major place in every district.</text>
+<text x="54" y="190" font-family="Atkinson Hyperlegible, sans-serif" font-size="12.5" fill="#1A2E26">Starts on the province view.</text>
+<rect x="380" y="90" width="260" height="90" rx="2" fill="#E5EEF0" stroke="#1E5463" stroke-width="1.4"/>
+<text x="394" y="112" font-family="Source Serif 4, Georgia, serif" font-size="15" font-weight="650" fill="#1A2E26">Provinces</text>
+<text x="394" y="132" font-family="Atkinson Hyperlegible, sans-serif" font-size="12.5" fill="#1A2E26">Nine coloured outlines.</text>
+<text x="394" y="148" font-family="Atkinson Hyperlegible, sans-serif" font-size="12.5" fill="#1A2E26">Click a province to choose it.</text>
+<text x="394" y="164" font-family="Atkinson Hyperlegible, sans-serif" font-size="12.5" fill="#1A2E26">The list of pins narrows.</text>
+<rect x="700" y="90" width="260" height="100" rx="2" fill="#E5F0EA" stroke="#2F6A4C" stroke-width="1.4"/>
+<text x="714" y="112" font-family="Source Serif 4, Georgia, serif" font-size="15" font-weight="650" fill="#1A2E26">Districts</text>
+<text x="714" y="132" font-family="Atkinson Hyperlegible, sans-serif" font-size="12.5" fill="#1A2E26">Switch the boundary control,</text>
+<text x="714" y="148" font-family="Atkinson Hyperlegible, sans-serif" font-size="12.5" fill="#1A2E26">or click a province.</text>
+<text x="714" y="164" font-family="Atkinson Hyperlegible, sans-serif" font-size="12.5" fill="#1A2E26">Twenty-five outlines, coloured</text>
+<text x="714" y="180" font-family="Atkinson Hyperlegible, sans-serif" font-size="12.5" fill="#1A2E26">by the province they belong to.</text>
+<rect x="1020" y="90" width="220" height="100" rx="2" fill="#F7F8F6" stroke="#1A2E26" stroke-width="1.4"/>
+<text x="1034" y="112" font-family="Source Serif 4, Georgia, serif" font-size="15" font-weight="650" fill="#1A2E26">One district</text>
+<text x="1034" y="132" font-family="Atkinson Hyperlegible, sans-serif" font-size="12.5" fill="#1A2E26">Click the shape, or</text>
+<text x="1034" y="148" font-family="Atkinson Hyperlegible, sans-serif" font-size="12.5" fill="#1A2E26">pick it in the menu.</text>
+<text x="1034" y="164" font-family="Atkinson Hyperlegible, sans-serif" font-size="12.5" fill="#1A2E26">The map fits that district.</text>
+<text x="1034" y="180" font-family="Atkinson Hyperlegible, sans-serif" font-size="12.5" fill="#1A2E26">Pins outside it hide.</text>
+<line x1="320" y1="150" x2="380" y2="140" stroke="#1E5463" stroke-width="1.5" marker-end="url(#arrow)"/>
+<line x1="640" y1="140" x2="700" y2="140" stroke="#1E5463" stroke-width="1.5" marker-end="url(#arrow)"/>
+<line x1="960" y1="145" x2="1020" y2="145" stroke="#1E5463" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="40" y="280" width="300" height="130" rx="2" fill="#F6F0DE" stroke="#8A6230" stroke-width="1.4"/>
+<text x="54" y="302" font-family="Source Serif 4, Georgia, serif" font-size="15" font-weight="650" fill="#1A2E26">Search and vehicle</text>
+<text x="54" y="322" font-family="Atkinson Hyperlegible, sans-serif" font-size="12.5" fill="#1A2E26">Search matches name, district,</text>
+<text x="54" y="338" font-family="Atkinson Hyperlegible, sans-serif" font-size="12.5" fill="#1A2E26">province, and the short line.</text>
+<text x="54" y="354" font-family="Atkinson Hyperlegible, sans-serif" font-size="12.5" fill="#1A2E26">Vehicle filter groups pins:</text>
+<text x="54" y="370" font-family="Atkinson Hyperlegible, sans-serif" font-size="12.5" fill="#1A2E26">on foot, car or van, jeep or</text>
+<text x="54" y="386" font-family="Atkinson Hyperlegible, sans-serif" font-size="12.5" fill="#1A2E26">four-wheel drive, boat or ferry.</text>
+<rect x="380" y="280" width="300" height="130" rx="2" fill="#F7F8F6" stroke="#1A2E26" stroke-width="1.4"/>
+<text x="394" y="302" font-family="Source Serif 4, Georgia, serif" font-size="15" font-weight="650" fill="#1A2E26">Pin</text>
+<text x="394" y="322" font-family="Atkinson Hyperlegible, sans-serif" font-size="12.5" fill="#1A2E26">Click a dot or a row.</text>
+<text x="394" y="338" font-family="Atkinson Hyperlegible, sans-serif" font-size="12.5" fill="#1A2E26">The card names the district,</text>
+<text x="394" y="354" font-family="Atkinson Hyperlegible, sans-serif" font-size="12.5" fill="#1A2E26">the province, and the verdict.</text>
+<text x="394" y="370" font-family="Atkinson Hyperlegible, sans-serif" font-size="12.5" fill="#1A2E26">The map moves to that pin.</text>
+<text x="394" y="386" font-family="Atkinson Hyperlegible, sans-serif" font-size="12.5" fill="#1A2E26">Preview coordinates, not a survey.</text>
+<rect x="720" y="280" width="520" height="130" rx="2" fill="#E5EEF0" stroke="#1E5463" stroke-width="1.4"/>
+<text x="734" y="302" font-family="Source Serif 4, Georgia, serif" font-size="15" font-weight="650" fill="#1A2E26">Google Maps switch</text>
+<text x="734" y="322" font-family="Atkinson Hyperlegible, sans-serif" font-size="12.5" fill="#1A2E26">Paste a browser key restricted to this site.</text>
+<text x="734" y="338" font-family="Atkinson Hyperlegible, sans-serif" font-size="12.5" fill="#1A2E26">Maps JavaScript API must be enabled on that key.</text>
+<text x="734" y="354" font-family="Atkinson Hyperlegible, sans-serif" font-size="12.5" fill="#1A2E26">The page reloads with engine=google.</text>
+<text x="734" y="370" font-family="Atkinson Hyperlegible, sans-serif" font-size="12.5" fill="#1A2E26">The same shapes and pins are drawn on Google Maps.</text>
+<text x="734" y="386" font-family="Atkinson Hyperlegible, sans-serif" font-size="12.5" fill="#1A2E26">Without a key, a plain basemap is used so the page still opens.</text>
+<text x="734" y="402" font-family="Atkinson Hyperlegible, sans-serif" font-size="12.5" fill="#1A2E26">The key is stored in this browser only. It is not written into the repo.</text>
+<line x1="190" y1="210" x2="190" y2="280" stroke="#1E5463" stroke-width="1.5" marker-end="url(#arrow)"/>
+<line x1="340" y1="340" x2="380" y2="340" stroke="#1E5463" stroke-width="1.5" marker-end="url(#arrow)"/>
+<line x1="680" y1="340" x2="720" y2="340" stroke="#1E5463" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="40" y="470" width="600" height="160" rx="2" fill="#F7F8F6" stroke="#1A2E26" stroke-width="1.4"/>
+<text x="54" y="492" font-family="Source Serif 4, Georgia, serif" font-size="15" font-weight="650" fill="#1A2E26">What dividing means</text>
+<text x="54" y="512" font-family="Atkinson Hyperlegible, sans-serif" font-size="12.5" fill="#1A2E26">All provinces: the nine shapes, every major pin.</text>
+<text x="54" y="528" font-family="Atkinson Hyperlegible, sans-serif" font-size="12.5" fill="#1A2E26">One province: the map fits it, and the district menu lists only its districts.</text>
+<text x="54" y="544" font-family="Atkinson Hyperlegible, sans-serif" font-size="12.5" fill="#1A2E26">Districts on: the twenty-five shapes replace the nine. Colour still shows the province.</text>
+<text x="54" y="560" font-family="Atkinson Hyperlegible, sans-serif" font-size="12.5" fill="#1A2E26">One district: one shape, and only the pins inside that district.</text>
+<text x="54" y="576" font-family="Atkinson Hyperlegible, sans-serif" font-size="12.5" fill="#1A2E26">Clicking a shape does the same thing as the menus, so the map and the list stay together.</text>
+<text x="54" y="592" font-family="Atkinson Hyperlegible, sans-serif" font-size="12.5" fill="#1A2E26">Shared places are pinned at the usual gate. Kataragama is in Monaragala. Kelaniya is in Colombo.</text>
+<rect x="680" y="470" width="560" height="160" rx="2" fill="#F6E8E4" stroke="#9C3B28" stroke-width="1.4"/>
+<text x="694" y="492" font-family="Source Serif 4, Georgia, serif" font-size="15" font-weight="650" fill="#1A2E26">What this preview is not</text>
+<text x="694" y="512" font-family="Atkinson Hyperlegible, sans-serif" font-size="12.5" fill="#1A2E26">It is not the full gazetteer. The file of 240 places is still the record.</text>
+<text x="694" y="528" font-family="Atkinson Hyperlegible, sans-serif" font-size="12.5" fill="#1A2E26">It does not publish edits. There is no account on this page.</text>
+<text x="694" y="544" font-family="Atkinson Hyperlegible, sans-serif" font-size="12.5" fill="#1A2E26">A pin can be a few hundred metres off. Editors confirm it later.</text>
+<text x="694" y="560" font-family="Atkinson Hyperlegible, sans-serif" font-size="12.5" fill="#1A2E26">Hermitages that should not have a crowd do not get a precise approach pin.</text>
+<text x="694" y="576" font-family="Atkinson Hyperlegible, sans-serif" font-size="12.5" fill="#1A2E26">Boundaries are simplified shapes from the Survey Department, via OCHA</text>
+<text x="694" y="592" font-family="Atkinson Hyperlegible, sans-serif" font-size="12.5" fill="#1A2E26">and geoBoundaries. They are for navigation, not a legal cadastral map.</text>
+<rect x="40" y="680" width="1200" height="150" rx="2" fill="#E5F0EA" stroke="#2F6A4C" stroke-width="1.4"/>
+<text x="54" y="702" font-family="Source Serif 4, Georgia, serif" font-size="15" font-weight="650" fill="#1A2E26">How this becomes the product map</text>
+<text x="54" y="722" font-family="Atkinson Hyperlegible, sans-serif" font-size="12.5" fill="#1A2E26">Phase 2 of the build uses this same interaction inside the Next.js app.</text>
+<text x="54" y="738" font-family="Atkinson Hyperlegible, sans-serif" font-size="12.5" fill="#1A2E26">The basemap in the product is Google Maps JavaScript API, as on this page when a key is present.</text>
+<text x="54" y="754" font-family="Atkinson Hyperlegible, sans-serif" font-size="12.5" fill="#1A2E26">Pins come from the places table, and only where an editor saved a point. Unknown roads stay on the list with no pin.</text>
+<text x="54" y="770" font-family="Atkinson Hyperlegible, sans-serif" font-size="12.5" fill="#1A2E26">The vehicle filter in the product is the full thirteen, not the four groups used on this preview.</text>
+<text x="54" y="786" font-family="Atkinson Hyperlegible, sans-serif" font-size="12.5" fill="#1A2E26">Choosing a pin opens the place page: summary, road, vehicles, season, on the ground, nearby, sources.</text>
+<text x="54" y="802" font-family="Atkinson Hyperlegible, sans-serif" font-size="12.5" fill="#1A2E26">If Google Maps fails to load, the place page still reads. The map is a tool, not the only copy of the facts.</text>
+<text x="40" y="870" font-family="Atkinson Hyperlegible, sans-serif" font-size="12" fill="#1A2E26">Credit the boundary file on the map: Survey Department of Sri Lanka, packaged by OCHA, simplified by geoBoundaries. Licence CC BY 3.0 IGO.</text>
+<text x="40" y="910" font-family="Atkinson Hyperlegible, sans-serif" font-size="12" fill="#1A2E26">Open this diagram beside map.html. Use Provinces, then click Central, then choose Matale, then click Meemure. That is the whole interaction.</text>
+</svg>

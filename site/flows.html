@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Island Ledger — navigational flows</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Source+Serif+4:opsz,wght@8..60,560;8..60,650&display=swap" />
+  <style>
+    :root { --ink:#1A2E26; --mist:#E6EEE8; --sheet:#F7F8F6; --lagoon:#1E5463; --line:rgba(26,46,38,.16); }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--mist); color: var(--ink); font-family: "Atkinson Hyperlegible", sans-serif; font-size: 17px; line-height: 1.5; }
+    header, main { width: min(1100px, calc(100% - 32px)); margin: 0 auto; }
+    header { padding: 28px 0 8px; }
+    h1 { font-family: "Source Serif 4", serif; font-size: 40px; line-height: 1.1; margin: 0 0 8px; font-weight: 650; }
+    h2 { font-family: "Source Serif 4", serif; font-size: 28px; margin: 0 0 8px; font-weight: 650; }
+    a { color: var(--lagoon); }
+    .nav { display: flex; gap: 16px; margin-top: 10px; }
+    section { padding: 28px 0 8px; }
+    p { max-width: 72ch; }
+    figure { margin: 12px 0 8px; background: var(--sheet); border: 1px solid var(--line); padding: 8px; }
+    img { width: 100%; height: auto; display: block; }
+    figcaption { font-size: 14px; padding: 8px 6px 2px; }
+    ol { max-width: 72ch; padding-left: 1.2em; }
+    li { margin: 6px 0; }
+    .files { font-size: 14px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>How the project moves</h1>
+    <p>Six flow diagrams for Island Ledger. The page below shows the SVG drawings. A PNG of each one is in the images folder, with the same file name.</p>
+    <div class="nav">
+      <a href="index.html">Home</a>
+      <a href="map.html">Navigational map</a>
+      <a href="diagrams/01-public-navigation.svg">All diagram files</a>
+    </div>
+  </header>
+  <main>
+    <section id="public">
+      <h2>Public navigation</h2>
+      <p>A person with no account can use the whole public site. The top bar is Places, Districts, Map, and Roads. Search sits on the right. Sign in is the last item until there is a session.</p>
+      <figure>
+        <img src="diagrams/01-public-navigation.svg" alt="Flow from opening the site, through Home, Places, Districts, Map, and Roads, into a place page and the safety page." />
+        <figcaption class="files">Image: diagrams/01-public-navigation.svg</figcaption>
+      </figure>
+      <ol>
+        <li>Home offers search, the nine provinces, and the vehicle the reader actually has.</li>
+        <li>Places is the filtered list. Each row carries one verdict for that vehicle.</li>
+        <li>Districts goes province, then district, then the places in that district.</li>
+        <li>Map uses the same filters, with province or district outlines and pins.</li>
+        <li>Roads explains the thirteen ways of arriving and the four marks.</li>
+        <li>A place page leads with the name, the district, and one line such as “Van can. Small car, no.” The sections under that are Summary, The road, Vehicles, Season, On the ground, Nearby, and Sources.</li>
+        <li>Safety is in the footer and is linked again from any place that has a real warning.</li>
+        <li>After sign-in, the name menu adds Saved, Trips, Submissions, and Road reports. Editing appears only for an admin or a super admin.</li>
+      </ol>
+    </section>
+
+    <section id="roles">
+      <h2>Roles and validation</h2>
+      <p>There are four kinds of visitor. An unverified signup can still browse. Saving and sending a correction stay locked until the email link is opened. The role is read from the database on every request.</p>
+      <figure>
+        <img src="diagrams/02-roles-and-validation.svg" alt="Flow from viewer, through sign-up and email verification, to account, admin, and super admin, with the server checks listed." />
+        <figcaption class="files">Image: diagrams/02-roles-and-validation.svg</figcaption>
+      </figure>
+      <ol>
+        <li>No cookie means viewer. Published places, the map, and the roads are readable. Drafts are not.</li>
+        <li>Sign up stores an unverified account. Until the link is opened, that person is still a viewer who also sees a banner.</li>
+        <li>The email link sets the role to account. Save, trips, corrections, and road reports unlock.</li>
+        <li>Sign-in sets an httpOnly cookie. The browser is not allowed to announce that it is an admin.</li>
+        <li>Admin is a role a super admin sets. There is no button that promotes an account.</li>
+        <li>Delete, appointing admins, and renaming a district are super-admin actions. An admin who posts those actions is refused before any schema runs.</li>
+        <li>After the role check, Zod runs. A place cannot be published with a blank vehicle mark.</li>
+      </ol>
+    </section>
+
+    <section id="publish">
+      <h2>Publishing a road</h2>
+      <p>A verified account can say a stretch was washed out. That report waits. The public page changes only when an editor confirms it. The gazetteer prose is a clue. The matrix is the claim.</p>
+      <figure>
+        <img src="diagrams/03-publish-and-roads.svg" alt="Flow from a road report into the queue, through an admin decision, into publish or return, including the four vehicle marks." />
+        <figcaption class="files">Image: diagrams/03-publish-and-roads.svg</figcaption>
+      </figure>
+      <ol>
+        <li>The account sends a correction or a road report. Status is queued. The live place does not change.</li>
+        <li>An admin opens the queue and either returns it with a reason or edits the place.</li>
+        <li>Publish requires a district, a summary, a season, and a mark on every vehicle: can, local driver, no, or unknown.</li>
+        <li>Unknown is allowed. Blank is not. The form and the server use the same rule.</li>
+        <li>A successful publish writes an audit row: who, when, and which place.</li>
+        <li>Delete is a separate door, with a confirmation dialog, and only a super admin gets through it.</li>
+      </ol>
+    </section>
+
+    <section id="map">
+      <h2>Map navigation</h2>
+      <p>The map you can open now is the same interaction the product will use. Provinces and districts are shapes. Major places are pins. Google Maps is the basemap when a browser key is saved. Without a key, the same shapes and pins draw on a plain map so the page still opens.</p>
+      <figure>
+        <img src="diagrams/04-map-navigation.svg" alt="Flow of the map page from province outlines to district outlines to a single pin, including search, the vehicle filter, and the Google Maps key." />
+        <figcaption class="files">Image: diagrams/04-map-navigation.svg</figcaption>
+      </figure>
+      <ol>
+        <li>Open the map. Nine province shapes and the major pins load. District shapes are one control away.</li>
+        <li>Click a province, or choose it in the menu. The district menu lists only that province’s districts, and the map fits the province.</li>
+        <li>Switch to Districts, or click a district shape. The map fits that district and hides pins outside it.</li>
+        <li>Search matches the name, the district, the province, and the short line.</li>
+        <li>The vehicle filter on this preview is four groups: on foot, car or van, jeep or four-wheel drive, boat or ferry. The product later uses all thirteen vehicles.</li>
+        <li>A pin opens a card with the district, the province, and the verdict. These coordinates are a preview. An editor confirms a pin before it is official.</li>
+        <li>Paste a Google Maps browser key and choose Use Google Maps. The page reloads onto Google Maps with the same outlines and pins. The key stays in this browser. It is not stored in the project.</li>
+      </ol>
+    </section>
+
+    <section id="build">
+      <h2>Build order</h2>
+      <p>The gazetteer is step 0. The first code is public reading of the places, with the vehicle line, and no account. The map filter comes next. Accounts, editing, the queue, trips, and then Sinhala and Tamil follow, in that order.</p>
+      <figure>
+        <img src="diagrams/05-build-order.svg" alt="Seven build steps after the gazetteer, with the libraries for the first step, the map, and the things deliberately left out." />
+        <figcaption class="files">Image: diagrams/05-build-order.svg</figcaption>
+      </figure>
+    </section>
+
+    <section id="libraries">
+      <h2>Which library draws which screen</h2>
+      <p>shadcn/ui draws the bar, the menus, the badges, the tables, and the forms, restyled to the ledger colours. Google Maps draws the map and nothing else. Better Auth keeps the session. The role stays a column in Postgres.</p>
+      <figure>
+        <img src="diagrams/06-screen-libraries.svg" alt="Pairs of boxes linking each screen to the library that draws it, from the public bar through to Google Maps and Better Auth." />
+        <figcaption class="files">Image: diagrams/06-screen-libraries.svg</figcaption>
+      </figure>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Island Ledger — navigational map</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,650&display=swap" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <style>
+    :root {
+      --ink: #1A2E26;
+      --mist: #E6EEE8;
+      --sheet: #F7F8F6;
+      --lagoon: #1E5463;
+      --leaf: #2F6A4C;
+      --earth: #9C3B28;
+      --line: rgba(26, 46, 38, 0.16);
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; background: var(--mist); color: var(--ink); }
+    body { font-family: "Atkinson Hyperlegible", sans-serif; font-size: 16px; line-height: 1.45; }
+    a { color: var(--lagoon); }
+    button, select, input { font: inherit; color: inherit; }
+    .app { display: grid; grid-template-columns: 380px 1fr; height: 100%; }
+    aside { display: flex; flex-direction: column; min-height: 0; border-right: 1px solid var(--line); background: var(--sheet); }
+    header { padding: 18px 18px 12px; }
+    h1 { font-family: "Source Serif 4", serif; font-size: 28px; font-weight: 650; margin: 0 0 4px; letter-spacing: -0.02em; }
+    .sub { margin: 0; color: rgba(26, 46, 38, 0.78); font-size: 14px; }
+    .links { display: flex; gap: 14px; margin-top: 8px; font-size: 14px; }
+    .controls { padding: 0 18px 12px; display: grid; gap: 8px; }
+    label { display: grid; gap: 4px; font-size: 13px; }
+    input, select { background: #FBFCFB; border: 1px solid var(--line); border-radius: 2px; padding: 8px 10px; }
+    input:focus, select:focus, button:focus { outline: 2px solid var(--lagoon); outline-offset: 1px; }
+    .row { display: flex; gap: 8px; }
+    .row > label { flex: 1; }
+    .boundary { display: flex; gap: 6px; }
+    .boundary button, .key button, .card button { background: var(--sheet); border: 1px solid var(--line); padding: 7px 10px; cursor: pointer; }
+    .boundary button[aria-pressed="true"] { background: var(--lagoon); color: var(--sheet); border-color: var(--lagoon); }
+    .count { font-size: 13px; margin: 0; }
+    .list { overflow: auto; padding: 0 10px 16px; }
+    .place { display: block; width: 100%; text-align: left; background: transparent; border: 0; border-top: 1px solid var(--line); padding: 10px 8px; cursor: pointer; }
+    .place strong { font-family: "Source Serif 4", serif; font-weight: 650; display: block; }
+    .place span { display: block; font-size: 13px; color: rgba(26, 46, 38, 0.75); }
+    .place[aria-current="true"] { background: var(--mist); }
+    .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; }
+    #map { height: 100%; min-height: 420px; background: #d5ddd6; }
+    .mapwrap { position: relative; min-height: 0; }
+    .card { position: absolute; left: 12px; right: 12px; bottom: 12px; background: var(--sheet); border: 1px solid var(--line); padding: 14px 14px 12px; max-width: 460px; }
+    .card h2 { font-family: "Source Serif 4", serif; font-size: 22px; margin: 0 0 4px; }
+    .card p { margin: 0 0 8px; }
+    .verdict { font-weight: 700; }
+    .banner { padding: 8px 18px 0; font-size: 13px; }
+    .key { display: flex; gap: 6px; padding: 8px 18px 0; }
+    .key input { flex: 1; }
+    .note { padding: 0 18px 8px; font-size: 12px; color: rgba(26, 46, 38, 0.7); }
+    @media (max-width: 860px) {
+      .app { grid-template-columns: 1fr; grid-template-rows: auto minmax(420px, 60vh); height: auto; }
+      aside { border-right: 0; border-bottom: 1px solid var(--line); max-height: none; }
+      .list { max-height: 280px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside>
+      <header>
+        <h1>Island Ledger</h1>
+        <p class="sub">Provinces, districts, and the major places pinned on them.</p>
+        <div class="links">
+          <a href="index.html">Home</a>
+          <a href="flows.html">Flow diagrams</a>
+        </div>
+      </header>
+      <p class="banner" id="engineNote"></p>
+      <div class="key">
+        <input id="gkey" type="password" autocomplete="off" placeholder="Google Maps browser key" aria-label="Google Maps browser key" />
+        <button type="button" id="useGoogle">Use Google Maps</button>
+      </div>
+      <p class="note">Without a key the same pins and boundaries draw on a plain map, so this page opens before billing is set up. The key stays in this browser only.</p>
+      <div class="controls">
+        <div class="boundary" role="group" aria-label="Boundary layer">
+          <button type="button" id="showProvinces" aria-pressed="true">Provinces</button>
+          <button type="button" id="showDistricts" aria-pressed="false">Districts</button>
+        </div>
+        <label>Search
+          <input id="q" type="search" placeholder="Place, district, or province" />
+        </label>
+        <div class="row">
+          <label>Province
+            <select id="province"></select>
+          </label>
+          <label>District
+            <select id="district"></select>
+          </label>
+        </div>
+        <label>Vehicle you have
+          <select id="vehicle">
+            <option value="all">Show every place</option>
+            <option value="foot">On foot at the end</option>
+            <option value="car">Car or van can get close</option>
+            <option value="4wd">Needs a van, jeep, or four-wheel drive</option>
+            <option value="boat">Needs a boat or a ferry</option>
+          </select>
+        </label>
+        <p class="count" id="count"></p>
+      </div>
+      <div class="list" id="list"></div>
+    </aside>
+    <div class="mapwrap">
+      <div id="map" role="region" aria-label="Map of Sri Lanka"></div>
+      <div class="card" id="card" hidden></div>
+    </div>
+  </div>
+  <script src="data/places.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+    const provinces = Object.keys(PROVINCE_COLOUR);
+    const provinceSelect = document.getElementById("province");
+    const districtSelect = document.getElementById("district");
+    const listEl = document.getElementById("list");
+    const countEl = document.getElementById("count");
+    const card = document.getElementById("card");
+    const q = document.getElementById("q");
+    const vehicle = document.getElementById("vehicle");
+
+    provinceSelect.innerHTML = '<option value="all">All nine provinces</option>' +
+      provinces.map((name) => `<option value="${name}">${name}</option>`).join("");
+
+    let boundaryMode = "provinces";
+    let selectedName = null;
+    let leafletMap = null;
+    let provinceLayer = null;
+    let districtLayer = null;
+    let pinLayer = null;
+    let googleMap = null;
+    let googlePolys = [];
+    let googleMarkers = [];
+    let infoWindow = null;
+    const engine = new URLSearchParams(location.search).get("engine");
+    const savedKey = localStorage.getItem("islandLedgerGoogleKey") || "";
+    document.getElementById("gkey").value = savedKey;
+
+    function districtsFor(province) {
+      return Object.keys(DISTRICT_PROVINCE).filter((d) => province === "all" || DISTRICT_PROVINCE[d] === province);
+    }
+
+    function fillDistricts() {
+      const names = districtsFor(provinceSelect.value);
+      districtSelect.innerHTML = '<option value="all">All districts in view</option>' +
+        names.map((name) => `<option value="${name}">${name}</option>`).join("");
+    }
+
+    function vehicleClass(place) {
+      const text = place.vehicle.toLowerCase();
+      if (text.includes("ferry") || text.includes("boat")) return "boat";
+      if (text.includes("four-wheel") || text.includes("jeep") || text.includes("van or")) return "4wd";
+      if (text.includes("on foot") && !text.includes("car")) return "foot";
+      return "car";
+    }
+
+    function visiblePlaces() {
+      const query = q.value.trim().toLowerCase();
+      const province = provinceSelect.value;
+      const district = districtSelect.value;
+      const mode = vehicle.value;
+      return PLACES.filter((place) => {
+        if (province !== "all" && place.province !== province) return false;
+        if (district !== "all" && place.district !== district) return false;
+        if (mode !== "all" && vehicleClass(place) !== mode) return false;
+        if (!query) return true;
+        return (place.name + " " + place.district + " " + place.province + " " + place.line).toLowerCase().includes(query);
+      });
+    }
+
+    function styleProvince(name, active) {
+      const colour = PROVINCE_COLOUR[name] || "#1A2E26";
+      return { color: colour, weight: active ? 2.5 : 1, fillColor: colour, fillOpacity: active ? 0.38 : 0.16 };
+    }
+
+    function styleDistrict(name, active) {
+      const colour = PROVINCE_COLOUR[DISTRICT_PROVINCE[name]] || "#1A2E26";
+      return { color: colour, weight: active ? 2.5 : 1, fillColor: colour, fillOpacity: active ? 0.34 : 0.08 };
+    }
+
+    function renderList(places) {
+      countEl.textContent = places.length + " places pinned in this view. " +
+        (boundaryMode === "provinces" ? "Province outlines are on." : "District outlines are on.");
+      listEl.innerHTML = places.map((place) => {
+        const colour = PROVINCE_COLOUR[place.province];
+        const current = place.name === selectedName ? ' aria-current="true"' : "";
+        return `<button class="place" type="button" data-name="${place.name.replace(/"/g, "&quot;")}"${current}>
+          <strong><i class="dot" style="background:${colour}"></i>${place.name}</strong>
+          <span>${place.district}, ${place.province}</span>
+          <span>${place.vehicle}</span>
+        </button>`;
+      }).join("");
+      listEl.querySelectorAll(".place").forEach((button) => {
+        button.addEventListener("click", () => focusPlace(button.dataset.name));
+      });
+    }
+
+    function showCard(place) {
+      card.hidden = false;
+      card.innerHTML = `<h2>${place.name}</h2>
+        <p>${place.district} district, ${place.province} province</p>
+        <p class="verdict">${place.vehicle}</p>
+        <p>${place.line}</p>
+        <p>Preview pin. An editor confirms the point before it is official.</p>`;
+    }
+
+    function focusPlace(name) {
+      const place = PLACES.find((item) => item.name === name);
+      if (!place) return;
+      selectedName = name;
+      showCard(place);
+      renderList(visiblePlaces());
+      if (leafletMap) {
+        leafletMap.flyTo([place.lat, place.lng], 11, { duration: 0.6 });
+        drawPins(visiblePlaces());
+      }
+      if (googleMap) {
+        googleMap.panTo({ lat: place.lat, lng: place.lng });
+        googleMap.setZoom(11);
+        drawGooglePins(visiblePlaces());
+      }
+    }
+
+    function fitTo(layerOrBounds) {
+      if (leafletMap && layerOrBounds && layerOrBounds.getBounds) {
+        const bounds = layerOrBounds.getBounds();
+        if (bounds.isValid()) leafletMap.fitBounds(bounds.pad(0.08));
+      }
+    }
+
+    function applyFilter() {
+      const places = visiblePlaces();
+      renderList(places);
+      if (leafletMap) {
+        drawPins(places);
+        restyleVectors();
+        const district = districtSelect.value;
+        const province = provinceSelect.value;
+        if (district !== "all" && districtLayer) {
+          districtLayer.eachLayer((layer) => {
+            if (layer.feature.properties.shapeName === district) fitTo(layer);
+          });
+        } else if (province !== "all" && provinceLayer) {
+          provinceLayer.eachLayer((layer) => {
+            if (layer.feature.properties.shapeName === province) fitTo(layer);
+          });
+        }
+      }
+      if (googleMap) drawGoogle();
+    }
+
+    function restyleVectors() {
+      const province = provinceSelect.value;
+      const district = districtSelect.value;
+      if (provinceLayer) {
+        provinceLayer.eachLayer((layer) => {
+          const name = layer.feature.properties.shapeName;
+          const active = province === "all" || province === name;
+          layer.setStyle(styleProvince(name, active && boundaryMode === "provinces"));
+        });
+      }
+      if (districtLayer) {
+        districtLayer.eachLayer((layer) => {
+          const name = layer.feature.properties.shapeName;
+          const inProvince = province === "all" || DISTRICT_PROVINCE[name] === province;
+          const active = district === "all" ? inProvince : district === name;
+          layer.setStyle(styleDistrict(name, active && boundaryMode === "districts" && inProvince));
+        });
+      }
+    }
+
+    function drawPins(places) {
+      if (!pinLayer) return;
+      pinLayer.clearLayers();
+      places.forEach((place) => {
+        const marker = L.circleMarker([place.lat, place.lng], {
+          radius: place.name === selectedName ? 9 : 6,
+          color: "#1A2E26",
+          weight: 1,
+          fillColor: PROVINCE_COLOUR[place.province],
+          fillOpacity: 0.95
+        });
+        marker.on("click", () => focusPlace(place.name));
+        marker.bindTooltip(place.name, { direction: "top" });
+        marker.addTo(pinLayer);
+      });
+    }
+
+    function initLeaflet(provinceGeo, districtGeo) {
+      leafletMap = L.map("map", { scrollWheelZoom: true }).setView([7.7, 80.7], 7);
+      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        attribution: '&copy; OpenStreetMap. Boundaries: Survey Department of Sri Lanka via OCHA and geoBoundaries, simplified.',
+        maxZoom: 16
+      }).addTo(leafletMap);
+
+      provinceLayer = L.geoJSON(provinceGeo, {
+        style: (feature) => styleProvince(feature.properties.shapeName, true),
+        onEachFeature: (feature, layer) => {
+          layer.on("click", () => {
+            provinceSelect.value = feature.properties.shapeName;
+            fillDistricts();
+            boundaryMode = "districts";
+            syncBoundaryButtons();
+            applyFilter();
+          });
+        }
+      });
+      districtLayer = L.geoJSON(districtGeo, {
+        style: (feature) => styleDistrict(feature.properties.shapeName, false),
+        onEachFeature: (feature, layer) => {
+          layer.on("click", () => {
+            const name = feature.properties.shapeName;
+            provinceSelect.value = DISTRICT_PROVINCE[name] || "all";
+            fillDistricts();
+            districtSelect.value = name;
+            boundaryMode = "districts";
+            syncBoundaryButtons();
+            applyFilter();
+          });
+        }
+      });
+      pinLayer = L.layerGroup().addTo(leafletMap);
+      showBoundaryLayers();
+      applyFilter();
+      document.getElementById("engineNote").textContent = "Basemap: plain map. Pins and boundaries are ready for Google Maps when a browser key is saved.";
+    }
+
+    function showBoundaryLayers() {
+      if (!leafletMap) return;
+      if (boundaryMode === "provinces") {
+        if (districtLayer && leafletMap.hasLayer(districtLayer)) leafletMap.removeLayer(districtLayer);
+        if (provinceLayer && !leafletMap.hasLayer(provinceLayer)) provinceLayer.addTo(leafletMap);
+      } else {
+        if (provinceLayer && leafletMap.hasLayer(provinceLayer)) leafletMap.removeLayer(provinceLayer);
+        if (districtLayer && !leafletMap.hasLayer(districtLayer)) districtLayer.addTo(leafletMap);
+      }
+      if (pinLayer) pinLayer.eachLayer((layer) => layer.bringToFront());
+    }
+
+    function syncBoundaryButtons() {
+      document.getElementById("showProvinces").setAttribute("aria-pressed", boundaryMode === "provinces" ? "true" : "false");
+      document.getElementById("showDistricts").setAttribute("aria-pressed", boundaryMode === "districts" ? "true" : "false");
+      showBoundaryLayers();
+      restyleVectors();
+    }
+
+    function clearGoogle() {
+      googlePolys.forEach((item) => item.setMap(null));
+      googleMarkers.forEach((item) => item.setMap(null));
+      googlePolys = [];
+      googleMarkers = [];
+    }
+
+    function pathsFromGeometry(geometry) {
+      const rings = geometry.type === "Polygon" ? [geometry.coordinates] : geometry.coordinates;
+      return rings.map((polygon) => polygon[0].map(([lng, lat]) => ({ lat, lng })));
+    }
+
+    function drawGoogle() {
+      clearGoogle();
+      const province = provinceSelect.value;
+      const district = districtSelect.value;
+      const source = boundaryMode === "provinces" ? window.__provinces : window.__districts;
+      source.features.forEach((feature) => {
+        const name = feature.properties.shapeName;
+        const parent = boundaryMode === "provinces" ? name : DISTRICT_PROVINCE[name];
+        if (province !== "all" && parent !== province) return;
+        if (boundaryMode === "districts" && district !== "all" && name !== district && DISTRICT_PROVINCE[name] !== province) return;
+        const colour = PROVINCE_COLOUR[parent] || "#1A2E26";
+        pathsFromGeometry(feature.geometry).forEach((path) => {
+          const poly = new google.maps.Polygon({
+            paths: path,
+            strokeColor: colour,
+            strokeWeight: 1.5,
+            fillColor: colour,
+            fillOpacity: 0.22,
+            map: googleMap
+          });
+          poly.addListener("click", () => {
+            if (boundaryMode === "provinces") {
+              provinceSelect.value = name;
+              fillDistricts();
+              boundaryMode = "districts";
+            } else {
+              provinceSelect.value = DISTRICT_PROVINCE[name] || "all";
+              fillDistricts();
+              districtSelect.value = name;
+            }
+            syncBoundaryButtons();
+            applyFilter();
+          });
+          googlePolys.push(poly);
+        });
+      });
+      drawGooglePins(visiblePlaces());
+      const bounds = new google.maps.LatLngBounds();
+      const places = visiblePlaces();
+      places.forEach((place) => bounds.extend({ lat: place.lat, lng: place.lng }));
+      if (places.length) googleMap.fitBounds(bounds);
+    }
+
+    function drawGooglePins(places) {
+      googleMarkers.forEach((item) => item.setMap(null));
+      googleMarkers = [];
+      if (!infoWindow) infoWindow = new google.maps.InfoWindow();
+      places.forEach((place) => {
+        const marker = new google.maps.Marker({
+          position: { lat: place.lat, lng: place.lng },
+          map: googleMap,
+          title: place.name
+        });
+        marker.addListener("click", () => {
+          selectedName = place.name;
+          showCard(place);
+          renderList(visiblePlaces());
+          infoWindow.setContent("<strong>" + place.name + "</strong><br>" + place.district + ", " + place.province);
+          infoWindow.open({ map: googleMap, anchor: marker });
+        });
+        googleMarkers.push(marker);
+      });
+    }
+
+    window.initGoogle = function initGoogle() {
+      if (leafletMap) {
+        leafletMap.remove();
+        leafletMap = null;
+      }
+      googleMap = new google.maps.Map(document.getElementById("map"), {
+        center: { lat: 7.7, lng: 80.7 },
+        zoom: 7,
+        mapTypeControl: false,
+        streetViewControl: false,
+        fullscreenControl: true
+      });
+      document.getElementById("engineNote").textContent = "Basemap: Google Maps. Province and district outlines are drawn on top of it.";
+      drawGoogle();
+    };
+
+    function bootGoogle(key) {
+      const script = document.createElement("script");
+      script.src = "https://maps.googleapis.com/maps/api/js?key=" + encodeURIComponent(key) + "&callback=initGoogle";
+      script.async = true;
+      script.onerror = () => {
+        document.getElementById("engineNote").textContent = "Google Maps did not load. The plain map is still available if you remove the key and reload.";
+      };
+      document.head.appendChild(script);
+    }
+
+    document.getElementById("showProvinces").addEventListener("click", () => {
+      boundaryMode = "provinces";
+      syncBoundaryButtons();
+      if (googleMap) drawGoogle();
+      countEl.textContent = visiblePlaces().length + " places pinned in this view. Province outlines are on.";
+    });
+    document.getElementById("showDistricts").addEventListener("click", () => {
+      boundaryMode = "districts";
+      syncBoundaryButtons();
+      if (googleMap) drawGoogle();
+      countEl.textContent = visiblePlaces().length + " places pinned in this view. District outlines are on.";
+    });
+    provinceSelect.addEventListener("change", () => { fillDistricts(); applyFilter(); });
+    districtSelect.addEventListener("change", applyFilter);
+    q.addEventListener("input", applyFilter);
+    vehicle.addEventListener("change", applyFilter);
+    document.getElementById("useGoogle").addEventListener("click", () => {
+      const key = document.getElementById("gkey").value.trim();
+      if (!key) {
+        document.getElementById("engineNote").textContent = "Paste a browser key first. Create it in Google Cloud, with the Maps JavaScript API enabled, and restrict it to this site.";
+        return;
+      }
+      localStorage.setItem("islandLedgerGoogleKey", key);
+      const url = new URL(location.href);
+      url.searchParams.set("engine", "google");
+      location.href = url.toString();
+    });
+
+    fillDistricts();
+
+    Promise.all([
+      fetch("data/provinces.geojson").then((response) => response.json()),
+      fetch("data/districts.geojson").then((response) => response.json())
+    ]).then(([provinceGeo, districtGeo]) => {
+      window.__provinces = provinceGeo;
+      window.__districts = districtGeo;
+      if (engine === "google" && savedKey) bootGoogle(savedKey);
+      else initLeaflet(provinceGeo, districtGeo);
+    }).catch(() => {
+      document.getElementById("engineNote").textContent = "Boundaries did not load. Open this site through the local server, not as a loose file, so the province and district shapes can be read.";
+    });
+  </script>
+</body>
+</html>

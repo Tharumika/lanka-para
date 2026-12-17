@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="900" viewBox="0 0 1280 900">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#1E5463"/>
+    </marker>
+  </defs>
+  <rect width="100%" height="100%" fill="#E6EEE8"/>
+  <text x="28" y="36" font-family="Source Serif 4, Georgia, serif" font-size="22" font-weight="650" fill="#1A2E26">3. From a road report to a published place</text>
+  <text x="28" y="56" font-family="Atkinson Hyperlegible, sans-serif" font-size="13" fill="#1A2E26">Accounts propose. Admins publish. The matrix is the claim. The gazetteer prose is only the clue.</text>
+  <rect x="40" y="100" width="240" height="100" rx="2" fill="#F7F8F6" stroke="#1A2E26" stroke-width="1.4"/>
+<text x="54" y="122" font-family="Source Serif 4, Georgia, serif" font-size="15" font-weight="650" fill="#1A2E26">Verified account</text>
+<text x="54" y="142" font-family="Atkinson Hyperlegible, sans-serif" font-size="12.5" fill="#1A2E26">Opens a place.</text>
+<text x="54" y="158" font-family="Atkinson Hyperlegible, sans-serif" font-size="12.5" fill="#1A2E26">Sends a correction, or</text>
+<text x="54" y="174" font-family="Atkinson Hyperlegible, sans-serif" font-size="12.5" fill="#1A2E26">a road report: washed out,</text>
+<text x="54" y="190" font-family="Atkinson Hyperlegible, sans-serif" font-size="12.5" fill="#1A2E26">ferry moved, gate closed.</text>
+<rect x="340" y="100" width="230" height="100" rx="2" fill="#F6F0DE" stroke="#8A6230" stroke-width="1.4"/>
+<text x="354" y="122" font-family="Source Serif 4, Georgia, serif" font-size="15" font-weight="650" fill="#1A2E26">Queue</text>
+<text x="354" y="142" font-family="Atkinson Hyperlegible, sans-serif" font-size="12.5" fill="#1A2E26">Status: queued.</text>
+<text x="354" y="158" font-family="Atkinson Hyperlegible, sans-serif" font-size="12.5" fill="#1A2E26">Does not change the</text>
+<text x="354" y="174" font-family="Atkinson Hyperlegible, sans-serif" font-size="12.5" fill="#1A2E26">public page yet.</text>
+<text x="354" y="190" font-family="Atkinson Hyperlegible, sans-serif" font-size="12.5" fill="#1A2E26">Limited per account per day.</text>
+<rect x="630" y="100" width="250" height="100" rx="2" fill="#E5EEF0" stroke="#1E5463" stroke-width="1.4"/>
+<text x="644" y="122" font-family="Source Serif 4, Georgia, serif" font-size="15" font-weight="650" fill="#1A2E26">Admin opens the queue</text>
+<text x="644" y="142" font-family="Atkinson Hyperlegible, sans-serif" font-size="12.5" fill="#1A2E26">Reads the report beside</text>
+<text x="644" y="158" font-family="Atkinson Hyperlegible, sans-serif" font-size="12.5" fill="#1A2E26">the current matrix.</text>
+<text x="644" y="174" font-family="Atkinson Hyperlegible, sans-serif" font-size="12.5" fill="#1A2E26">Can return it, or edit</text>
+<text x="644" y="190" font-family="Atkinson Hyperlegible, sans-serif" font-size="12.5" fill="#1A2E26">the place and the road.</text>
+<line x1="280" y1="150" x2="340" y2="150" stroke="#1E5463" stroke-width="1.5" marker-end="url(#arrow)"/>
+<line x1="570" y1="150" x2="630" y2="150" stroke="#1E5463" stroke-width="1.5" marker-end="url(#arrow)"/>
+<polygon points="760,248 890,300 760,352 630,300" fill="#F7F8F6" stroke="#1E5463" stroke-width="1.4"/>
+<text x="760" y="286" text-anchor="middle" font-family="Atkinson Hyperlegible, sans-serif" font-size="12" fill="#1A2E26">District, summary,</text>
+<text x="760" y="301" text-anchor="middle" font-family="Atkinson Hyperlegible, sans-serif" font-size="12" fill="#1A2E26">season, every vehicle</text>
+<text x="760" y="316" text-anchor="middle" font-family="Atkinson Hyperlegible, sans-serif" font-size="12" fill="#1A2E26">marked?</text>
+<line x1="755" y1="200" x2="755" y2="248" stroke="#1E5463" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="40" y="250" width="280" height="110" rx="2" fill="#F6E8E4" stroke="#9C3B28" stroke-width="1.4"/>
+<text x="54" y="272" font-family="Source Serif 4, Georgia, serif" font-size="15" font-weight="650" fill="#1A2E26">Returned</text>
+<text x="54" y="292" font-family="Atkinson Hyperlegible, sans-serif" font-size="12.5" fill="#1A2E26">The account sees the reason.</text>
+<text x="54" y="308" font-family="Atkinson Hyperlegible, sans-serif" font-size="12.5" fill="#1A2E26">The public page is unchanged.</text>
+<text x="54" y="324" font-family="Atkinson Hyperlegible, sans-serif" font-size="12.5" fill="#1A2E26">They can send it again.</text>
+<line x1="630" y1="300" x2="320" y2="300" stroke="#1E5463" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="481.0" y="296.0" font-family="Atkinson Hyperlegible, sans-serif" font-size="11" fill="#1E5463">No, or rejected</text>
+<rect x="960" y="250" width="280" height="120" rx="2" fill="#E5F0EA" stroke="#2F6A4C" stroke-width="1.4"/>
+<text x="974" y="272" font-family="Source Serif 4, Georgia, serif" font-size="15" font-weight="650" fill="#1A2E26">Publish</text>
+<text x="974" y="292" font-family="Atkinson Hyperlegible, sans-serif" font-size="12.5" fill="#1A2E26">Status becomes published.</text>
+<text x="974" y="308" font-family="Atkinson Hyperlegible, sans-serif" font-size="12.5" fill="#1A2E26">An audit row is written:</text>
+<text x="974" y="324" font-family="Atkinson Hyperlegible, sans-serif" font-size="12.5" fill="#1A2E26">who, when, which place.</text>
+<text x="974" y="340" font-family="Atkinson Hyperlegible, sans-serif" font-size="12.5" fill="#1A2E26">The place page updates.</text>
+<line x1="890" y1="300" x2="960" y2="300" stroke="#1E5463" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="931.0" y="296.0" font-family="Atkinson Hyperlegible, sans-serif" font-size="11" fill="#1E5463">Yes</text>
+<rect x="40" y="450" width="400" height="150" rx="2" fill="#F7F8F6" stroke="#1A2E26" stroke-width="1.4"/>
+<text x="54" y="472" font-family="Source Serif 4, Georgia, serif" font-size="15" font-weight="650" fill="#1A2E26">Vehicle marks, the only four</text>
+<text x="54" y="492" font-family="Atkinson Hyperlegible, sans-serif" font-size="12.5" fill="#1A2E26">Can. That vehicle finishes the last stretch.</text>
+<text x="54" y="508" font-family="Atkinson Hyperlegible, sans-serif" font-size="12.5" fill="#1A2E26">Local driver. Possible with someone who drives it for a living.</text>
+<text x="54" y="524" font-family="Atkinson Hyperlegible, sans-serif" font-size="12.5" fill="#1A2E26">No. Turn around. The page says where.</text>
+<text x="54" y="540" font-family="Atkinson Hyperlegible, sans-serif" font-size="12.5" fill="#1A2E26">Unknown. An editor has not confirmed it. The site does not guess.</text>
+<text x="54" y="556" font-family="Atkinson Hyperlegible, sans-serif" font-size="12.5" fill="#1A2E26">Blank is not a fifth mark. Publish is refused.</text>
+<rect x="480" y="450" width="360" height="150" rx="2" fill="#E5EEF0" stroke="#1E5463" stroke-width="1.4"/>
+<text x="494" y="472" font-family="Source Serif 4, Georgia, serif" font-size="15" font-weight="650" fill="#1A2E26">Last stretch, not the highway</text>
+<text x="494" y="492" font-family="Atkinson Hyperlegible, sans-serif" font-size="12.5" fill="#1A2E26">The approach stores the town, the road name,</text>
+<text x="494" y="508" font-family="Atkinson Hyperlegible, sans-serif" font-size="12.5" fill="#1A2E26">surface, width, gradient, and what rain does.</text>
+<text x="494" y="524" font-family="Atkinson Hyperlegible, sans-serif" font-size="12.5" fill="#1A2E26">Meemure: van or four-wheel drive from Hunnasgiriya.</text>
+<text x="494" y="540" font-family="Atkinson Hyperlegible, sans-serif" font-size="12.5" fill="#1A2E26">A small car is No.</text>
+<text x="494" y="556" font-family="Atkinson Hyperlegible, sans-serif" font-size="12.5" fill="#1A2E26">Delft: a normal drive, then a ferry.</text>
+<rect x="880" y="450" width="360" height="150" rx="2" fill="#F6E8E4" stroke="#9C3B28" stroke-width="1.4"/>
+<text x="894" y="472" font-family="Source Serif 4, Georgia, serif" font-size="15" font-weight="650" fill="#1A2E26">Super admin only</text>
+<text x="894" y="492" font-family="Atkinson Hyperlegible, sans-serif" font-size="12.5" fill="#1A2E26">Delete uses an alert dialog.</text>
+<text x="894" y="508" font-family="Atkinson Hyperlegible, sans-serif" font-size="12.5" fill="#1A2E26">The server checks the role again.</text>
+<text x="894" y="524" font-family="Atkinson Hyperlegible, sans-serif" font-size="12.5" fill="#1A2E26">Unpublish is not delete. Unpublish</text>
+<text x="894" y="540" font-family="Atkinson Hyperlegible, sans-serif" font-size="12.5" fill="#1A2E26">hides the place and keeps the row.</text>
+<text x="894" y="556" font-family="Atkinson Hyperlegible, sans-serif" font-size="12.5" fill="#1A2E26">District names are edited here, because</text>
+<text x="894" y="572" font-family="Atkinson Hyperlegible, sans-serif" font-size="12.5" fill="#1A2E26">every place hangs off them.</text>
+<text x="40" y="660" font-family="Atkinson Hyperlegible, sans-serif" font-size="12" fill="#1A2E26">Until an editor confirms a road, the matrix stays Unknown even when the gazetteer already describes the drive in prose.</text>
+<rect x="40" y="690" width="1200" height="120" rx="2" fill="#E5EEF0" stroke="#1E5463" stroke-width="1.4"/>
+<text x="54" y="712" font-family="Source Serif 4, Georgia, serif" font-size="15" font-weight="650" fill="#1A2E26">Editor screen, in the Editing bar</text>
+<text x="54" y="732" font-family="Atkinson Hyperlegible, sans-serif" font-size="12.5" fill="#1A2E26">Queue, Places, Roads, Reports are for every admin.</text>
+<text x="54" y="748" font-family="Atkinson Hyperlegible, sans-serif" font-size="12.5" fill="#1A2E26">People, Audit, and Settings appear only for a super admin.</text>
+<text x="54" y="764" font-family="Atkinson Hyperlegible, sans-serif" font-size="12.5" fill="#1A2E26">Confirming a road report writes the new mark, records who confirmed it, and clears that report from the queue.</text>
+<text x="54" y="780" font-family="Atkinson Hyperlegible, sans-serif" font-size="12.5" fill="#1A2E26">The public bar stays the public bar. The word Editing at the left is how an editor knows they are not on the public page.</text>
+</svg>
