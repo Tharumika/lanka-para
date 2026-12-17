@@ -1,16 +1,14 @@
-import { PlaceList } from "@/components/PlaceList";
-import { PLACES } from "@/lib/catalog";
+import { Page } from "@/components/Page";
+import { PlaceFinder } from "@/components/PlaceFinder";
 
 export default function PlacesPage() {
   return (
-    <div>
-      <h1 className="font-serif text-3xl">Places</h1>
-      <p className="mt-2 max-w-prose text-sm">
-        {PLACES.length} places from the navigational preview. The gazetteer holds the longer record. This reading has no account and no editor tools.
+    <Page>
+      <h1 className="font-serif text-4xl md:text-5xl">All places</h1>
+      <p className="mt-2 mb-6 max-w-xl text-muted-foreground">
+        Pick how you are getting there and the list reorders itself: what you can reach first, what to turn around from last.
       </p>
-      <div className="mt-6">
-        <PlaceList places={PLACES} />
-      </div>
-    </div>
+      <PlaceFinder />
+    </Page>
   );
 }

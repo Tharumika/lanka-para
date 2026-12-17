@@ -1,35 +1,48 @@
-import { VEHICLES } from "@/lib/catalog";
+import Link from "next/link";
+import { Page } from "@/components/Page";
+import { VerdictBadge } from "@/components/VerdictBadge";
+import { VEHICLES, type Mark } from "@/lib/catalog";
+import { VEHICLE_ICON } from "@/lib/vehicles";
 
-const marks = [
-  ["Can", "That vehicle can finish the last stretch in the note."],
-  ["Local driver", "Possible with someone who drives that road for a living. This reading does not use that mark yet."],
-  ["No", "Turn around. The access note says so."],
-  ["Unknown", "The note does not say. Para does not guess."],
+const marks: { mark: Mark; line: string }[] = [
+  { mark: "can", line: "The access note says this vehicle gets through the last stretch." },
+  { mark: "local", line: "Someone who drives that road for a living. A hired car from town is a different thing." },
+  { mark: "no", line: "The note says this vehicle should stop. Meemure is the example: a small car does not go in." },
+  { mark: "unknown", line: "The note is silent. Para leaves it blank instead of inventing a yes." },
 ];
 
 export default function RoadsPage() {
   return (
-    <article className="max-w-3xl">
-      <h1 className="font-serif text-4xl">Roads</h1>
-      <p className="mt-4 max-w-prose">
-        The highway into a district is not the verdict. The narrow piece at the end is. Every place uses the same thirteen ways of arriving, in the same order, so two places can be compared.
+    <Page>
+      <h1 className="max-w-3xl font-serif text-4xl leading-tight md:text-5xl">The last stretch decides. The highway does not.</h1>
+      <p className="mt-3 max-w-xl text-lg text-muted-foreground">
+        Every place is marked the same way, so a van in Matale can be compared with a ferry in Jaffna.
       </p>
-      <ol className="mt-6 list-decimal pl-5">
-        {VEHICLES.map((vehicle) => (
-          <li key={vehicle}>{vehicle}</li>
+
+      <div className="mt-8 grid gap-3 md:grid-cols-2">
+        {marks.map(({ mark, line }) => (
+          <section key={mark} className="rounded-xl bg-card p-5 ring-1 ring-foreground/10">
+            <VerdictBadge mark={mark} />
+            <p className="mt-3 text-sm leading-relaxed">{line}</p>
+          </section>
         ))}
-      </ol>
-      <h2 className="mt-8 font-serif text-2xl">The four marks</h2>
-      <ul className="mt-3 max-w-prose">
-        {marks.map(([name, line]) => (
-          <li key={name} className="mt-2">
-            <strong>{name}.</strong> {line}
-          </li>
-        ))}
+      </div>
+
+      <h2 className="mt-12 font-serif text-3xl">Thirteen ways in</h2>
+      <ul className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
+        {VEHICLES.map((vehicle) => {
+          const Icon = VEHICLE_ICON[vehicle];
+          return (
+            <li key={vehicle} className="flex items-center gap-3 rounded-xl bg-card p-3 ring-1 ring-foreground/10">
+              <Icon className="size-5 text-primary" aria-hidden />
+              <span className="text-sm">{vehicle}</span>
+            </li>
+          );
+        })}
       </ul>
-      <p className="mt-6 max-w-prose text-sm">
-        Small car means a low car, such as an Alto or a WagonR. On this reading, Meemure is the test: a van or a four-wheel drive can finish the road from Hunnasgiriya, and a small car cannot. Everything the note does not mention stays unknown.
+      <p className="mt-8 text-sm text-muted-foreground">
+        Small car means a low car, an Alto or a WagonR. See it on <Link href="/places/meemure">Meemure</Link>.
       </p>
-    </article>
+    </Page>
   );
 }

@@ -1,44 +1,44 @@
+import { Ban, Check, CircleHelp, UserRound } from "lucide-react";
 import { VEHICLES, type Mark, type Place } from "@/lib/catalog";
+import { VEHICLE_ICON } from "@/lib/vehicles";
+import { cn } from "@/lib/utils";
 
-const label: Record<Mark, string> = {
-  can: "Can",
-  local: "Local driver",
-  no: "No",
-  unknown: "Unknown",
+const cell: Record<Mark, { text: string; box: string; Icon: typeof Check }> = {
+  can: { text: "Can finish", box: "border-leaf/50 bg-leaf/10", Icon: Check },
+  no: { text: "Turn around", box: "border-earth/50 bg-earth/10", Icon: Ban },
+  local: { text: "Local driver", box: "border-palmyra bg-palmyra/20", Icon: UserRound },
+  unknown: { text: "Not marked", box: "border-dashed border-ink/25 bg-transparent", Icon: CircleHelp },
 };
 
-const tone: Record<Mark, string> = {
-  can: "bg-leaf text-sheet",
+const mark: Record<Mark, string> = {
+  can: "bg-leaf text-white",
+  no: "bg-earth text-white",
   local: "bg-palmyra text-ink",
-  no: "bg-earth text-sheet",
-  unknown: "bg-sheet text-ink border border-ink/20",
+  unknown: "bg-ink/10 text-ink/70",
 };
 
 export function VehicleMatrix({ place }: { place: Place }) {
   return (
-    <table className="w-full border-collapse text-left text-sm">
-      <caption className="mb-2 text-left">
-        Marks follow the access note. A vehicle the note does not mention stays unknown.
-      </caption>
-      <thead>
-        <tr className="border-b border-ink/20">
-          <th className="py-2 font-normal">Way of arriving</th>
-          <th className="py-2 font-normal">Mark</th>
-        </tr>
-      </thead>
-      <tbody>
-        {VEHICLES.map((vehicle) => {
-          const mark = place.marks[vehicle];
-          return (
-            <tr key={vehicle} className="border-b border-ink/10">
-              <td className="py-2">{vehicle}</td>
-              <td className="py-2">
-                <span className={`inline-block px-2 py-0.5 ${tone[mark]}`}>{label[mark]}</span>
-              </td>
-            </tr>
-          );
-        })}
-      </tbody>
-    </table>
+    <ul className="grid grid-cols-1 gap-2 min-[420px]:grid-cols-2 xl:grid-cols-3">
+      {VEHICLES.map((vehicle) => {
+        const value = place.marks[vehicle];
+        const Icon = VEHICLE_ICON[vehicle];
+        const { text, box, Icon: Status } = cell[value];
+        return (
+          <li key={vehicle} className={cn("flex items-center gap-3 rounded-xl border p-3", box)}>
+            <span className={cn("grid size-10 shrink-0 place-items-center rounded-lg", mark[value])}>
+              <Icon className="size-5" aria-hidden />
+            </span>
+            <span className="min-w-0">
+              <span className="block text-sm leading-tight font-medium">{vehicle}</span>
+              <span className="flex items-center gap-1 text-xs text-muted-foreground">
+                <Status className="size-3" aria-hidden />
+                {text}
+              </span>
+            </span>
+          </li>
+        );
+      })}
+    </ul>
   );
 }
