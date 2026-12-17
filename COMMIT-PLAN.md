@@ -8,8 +8,8 @@ Each commit is one step of the build order in `PROJECT-PLAN.md`. A later step do
 
 | # | Commit | What it contains | Status |
 | --- | --- | --- | --- |
-| 1 | docs: record the gazetteer, the plan, and the map preview | Gazetteer, project plan, this commit plan, and the `site/` map and flow diagrams | This session |
-| 2 | feat: publish districts and places for readers with no account | Next.js app. Home, districts, place pages, the road verdict, and the roads page. No sign-in | This session |
+| 1 | docs: record the gazetteer, the plan, and the map preview | Gazetteer, project plan, this commit plan, and the `site/` map and flow diagrams | Done |
+| 2 | feat: publish districts and places for readers with no account | Next.js app. Home, districts, place pages, the road verdict, and the roads page. No sign-in | Done |
 | 3 | feat: filter the list by the vehicle the reader has | "I have this vehicle" on the place list, using the thirteen marks | Next |
 | 4 | feat: add the Google map of provinces and districts | The interaction already previewed in `site/map.html`, inside the app, behind a browser key | Next |
 | 5 | feat: add verified accounts and saved places | Sign up, email link, sign in, save. Unverified users stay readers | Later |

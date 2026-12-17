@@ -10,4 +10,11 @@ The navigational preview (province and district outlines, pins, and the flow dia
 python3 -m http.server 8766 --directory site
 ```
 
-The public app starts in a later commit. It has no account. A reader can open a place and see the road verdict.
+The public app is the Next.js site in this folder. A reader needs no account.
+
+```bash
+npm install
+npm run dev
+```
+
+Open a place, for example Meemure, and read the vehicle marks. A vehicle the access note does not mention stays unknown.
